@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --acc: #ff2a1f;
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: #0a0a0d;
+    color: #f4f4f6;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* OpenUltron HUD rotating orbital rings */
+.jv-rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--acc);
+  overflow: visible;
+  opacity: 0.3;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.jv-idle .jv-rings {
+  opacity: 0.16;
+}
+
+.jv-rings g {
+  transform-origin: 200px 200px;
+  will-change: transform;
+}
+
+.r1 { animation: jv-rot 120s linear infinite; }
+.r2 { animation: jv-rot 40s linear infinite reverse; }
+.r3 { animation: jv-rot 70s linear infinite; }
+.r4 { animation: jv-rot 22s linear infinite reverse; }
+.r5 { animation: jv-rot 30s linear infinite; }
+
+.jv-spin {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.jv-thinking .jv-spin {
+  opacity: 1;
+  animation: jv-rot 1.1s linear infinite;
+}
+
+.jv-thinking .r2,
+.jv-thinking .r4 {
+  animation-duration: 6s;
+}
+
+@keyframes jv-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.ultron-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.ultron-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ultron-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+.ultron-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r1, .r2, .r3, .r4, .r5, .jv-spin {
+    animation: none !important;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
